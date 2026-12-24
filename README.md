@@ -36,17 +36,6 @@ OpenAI-compatible API, Native Tool Calling.
     conda activate course-agent
     pip install -r requirements.txt
 
-## Настройка
-
-Скопируйте .env.example в .env и укажите
-предоставленный преподавателем API-ключ.
-
-Создайте базу SQLite командой:
-
-    python -c "import sqlite3; sqlite3.connect('shop/shop.db').executescript(open('shop/shop.sql', encoding='utf-8').read())"
-
-Создание базы выполняется один раз.
-
 ## Запуск
 
     streamlit run app.py --server.address 127.0.0.1
