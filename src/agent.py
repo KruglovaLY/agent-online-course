@@ -16,6 +16,7 @@ from src.tools import TOOLS, execute_tool
 from src import database as db
 
 
+#правила для агента
 SYSTEM_PROMPT = """
 Ты агент поддержки магазина онлайн-курсов.
 
@@ -39,9 +40,9 @@ SYSTEM_PROMPT = """
 """
 
 
-
 from src.config import ENABLE_RAG
 
+#если включен поиск по документам
 if ENABLE_RAG:
     SYSTEM_PROMPT = SYSTEM_PROMPT.replace(
         "Если email неизвестен, попроси его сообщить.",
@@ -58,7 +59,10 @@ if ENABLE_RAG:
     Если информации недостаточно, честно сообщи об этом.
     """
 
+
 class Agent:
+
+#подключаем модель и создаем чат
     def __init__(self):
         self.client = OpenAI(
             base_url=LLM_BASE_URL,
@@ -74,6 +78,7 @@ class Agent:
         ]
         self.stats = {}
 
+#сохраняем ответ в чате
     def _reply(self, text):
         self.messages.append({
             "role": "assistant",
@@ -81,6 +86,7 @@ class Agent:
         })
         return text
 
+#считаем время и токены на запрос
     def ask(self, user_text):
         started = time.perf_counter()
 
@@ -100,14 +106,17 @@ class Agent:
             self.stats["seconds"] = round(
                 time.perf_counter() - started, 3
             )
+#пишем лог
             save_trace(self.stats)
 
+#обрабатываем сообщение
     def _run(self, user_text):
         self.messages.append({
             "role": "user",
             "content": user_text
         })
 
+#ищем почту в сообщении
         emails = set(re.findall(
             r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}",
             user_text.lower()
@@ -128,6 +137,7 @@ class Agent:
 
             self.email = supplied
 
+#ждем подтверждение возврата
         if self.pending_refund:
             pending = self.pending_refund
             expected = (
@@ -145,6 +155,7 @@ class Agent:
                     "confirmed": True
                 })
 
+#теперь оформляем возврат
                 result = db.create_refund(
                     self.email,
                     pending["order_id"],
@@ -170,6 +181,7 @@ class Agent:
                 "Для отказа введите ОТМЕНА."
             )
 
+#тут лимит шагов, по умолчанию 6
         for step in range(MAX_STEPS):
             response = self.client.chat.completions.create(
                 model=LLM_MODEL,
@@ -221,6 +233,7 @@ class Agent:
                 ]
             })
 
+#смотрим какие функции выбрала модель
             for call in message.tool_calls:
                 name = call.function.name
 
@@ -278,6 +291,7 @@ class Agent:
             "Не удалось завершить запрос."
         )
 
+#проверяем можно ли вернуть деньги, пока ничего не меняем
     def _prepare_refund(self, arguments):
         if not self.email:
             return {"error": "Необходимо указать email"}
