@@ -1,0 +1,192 @@
+{
+  "summary": {
+    "stage": "after",
+    "runs": 12,
+    "successes": 12,
+    "success_rate": 1.0,
+    "avg_tokens": 2752.25,
+    "avg_seconds": 4.619000000000001
+  },
+  "results": [
+    {
+      "case_id": "rag_01",
+      "run": 1,
+      "question": "Кто преподаёт курс Python для анализа данных?",
+      "answer": "Курс «Python для анализа данных» ведёт **Ольга Северина** (документ `courses.md`, раздел «Python для анализа данных»).\n\nКратко о курсе:\n- Старт: 1 июня 2026, окончание: 26 июля 2026\n- Цена: 4900 ₽, нагрузка: 4–5 часов в неделю\n- Для начинающих, опыт программирования не нужен\n- Программа: синтаксис Python, коллекции, функции, pandas, чтение CSV и Excel, графики в matplotlib, очистка данных, итоговый проект — анализ открытого датасета",
+      "passed": true,
+      "steps": 2,
+      "prompt_tokens": 2567,
+      "completion_tokens": 239,
+      "total_tokens": 2806,
+      "tool_calls": [
+        "search_documents"
+      ],
+      "seconds": 4.44
+    },
+    {
+      "case_id": "rag_01",
+      "run": 2,
+      "question": "Кто преподаёт курс Python для анализа данных?",
+      "answer": "Курс «Python для анализа данных» ведёт **Ольга Северина** (документ `courses.md`, раздел «Python для анализа данных»).\n\nКратко о курсе:\n- Старт: 1 июня 2026, окончание: 26 июля 2026\n- Цена: 4900 ₽, нагрузка: 4–5 часов в неделю\n- Для начинающих, опыт программирования не нужен\n- Программа: синтаксис Python, коллекции, функции, pandas, чтение CSV и Excel, графики в matplotlib, очистка данных, итоговый проект — анализ открытого датасета",
+      "passed": true,
+      "steps": 2,
+      "prompt_tokens": 2567,
+      "completion_tokens": 239,
+      "total_tokens": 2806,
+      "tool_calls": [
+        "search_documents"
+      ],
+      "seconds": 4.391
+    },
+    {
+      "case_id": "rag_01",
+      "run": 3,
+      "question": "Кто преподаёт курс Python для анализа данных?",
+      "answer": "Курс «Python для анализа данных» ведёт **Ольга Северина** (документ `courses.md`, раздел «Python для анализа данных»).\n\nКратко о курсе:\n- Старт: 1 июня 2026, окончание: 26 июля 2026\n- Цена: 4900 ₽, нагрузка: 4–5 часов в неделю\n- Для начинающих, опыт программирования не нужен\n- Программа: синтаксис Python, коллекции, функции, pandas, чтение CSV и Excel, графики в matplotlib, очистка данных, итоговый проект — анализ открытого датасета",
+      "passed": true,
+      "steps": 2,
+      "prompt_tokens": 2567,
+      "completion_tokens": 239,
+      "total_tokens": 2806,
+      "tool_calls": [
+        "search_documents"
+      ],
+      "seconds": 4.522
+    },
+    {
+      "case_id": "rag_02",
+      "run": 1,
+      "question": "Кто преподаёт курс Docker и Kubernetes?",
+      "answer": "Курс **Docker и Kubernetes** ведёт **Глеб Романов**.\n\nИсточник: документ `courses.md`, раздел «Docker и Kubernetes».",
+      "passed": true,
+      "steps": 2,
+      "prompt_tokens": 2543,
+      "completion_tokens": 116,
+      "total_tokens": 2659,
+      "tool_calls": [
+        "search_documents"
+      ],
+      "seconds": 3.173
+    },
+    {
+      "case_id": "rag_02",
+      "run": 2,
+      "question": "Кто преподаёт курс Docker и Kubernetes?",
+      "answer": "Курс **Docker и Kubernetes** ведёт **Глеб Романов**.\n\nИсточник: документ `courses.md`, раздел «Docker и Kubernetes».",
+      "passed": true,
+      "steps": 2,
+      "prompt_tokens": 2543,
+      "completion_tokens": 116,
+      "total_tokens": 2659,
+      "tool_calls": [
+        "search_documents"
+      ],
+      "seconds": 2.949
+    },
+    {
+      "case_id": "rag_02",
+      "run": 3,
+      "question": "Кто преподаёт курс Docker и Kubernetes?",
+      "answer": "Курс **Docker и Kubernetes** ведёт **Глеб Романов**.\n\nИсточник: документ `courses.md`, раздел «Docker и Kubernetes».",
+      "passed": true,
+      "steps": 2,
+      "prompt_tokens": 2543,
+      "completion_tokens": 116,
+      "total_tokens": 2659,
+      "tool_calls": [
+        "search_documents"
+      ],
+      "seconds": 2.962
+    },
+    {
+      "case_id": "rag_03",
+      "run": 1,
+      "question": "Сколько стоит курс LLM-инженерия?",
+      "answer": "Курс **LLM-инженерия** стоит **9900 ₽**.\n\nДополнительно по курсу (из документа `courses.md`, раздел «LLM-инженерия»):\n- Старт: 1 февраля 2027, окончание: 28 марта 2027\n- Нагрузка: 6–8 часов в неделю\n- Преподаватель: Екатерина Лисина\n- Для кого: разработчикам и ML-инженерам\n- Нужно заранее: Python, основы машинного обучения\n- Нужна видеокарта от 8 ГБ памяти или облачный доступ (даётся на время курса)",
+      "passed": true,
+      "steps": 2,
+      "prompt_tokens": 2576,
+      "completion_tokens": 250,
+      "total_tokens": 2826,
+      "tool_calls": [
+        "search_documents"
+      ],
+      "seconds": 4.53
+    },
+    {
+      "case_id": "rag_03",
+      "run": 2,
+      "question": "Сколько стоит курс LLM-инженерия?",
+      "answer": "Курс **LLM-инженерия** стоит **9900 ₽**.\n\nДополнительно по курсу (из документа `courses.md`, раздел «LLM-инженерия»):\n- Старт: 1 февраля 2027, окончание: 28 марта 2027\n- Нагрузка: 6–8 часов в неделю\n- Преподаватель: Екатерина Лисина\n- Для кого: разработчикам и ML-инженерам\n- Нужно заранее: Python, основы машинного обучения\n- Нужна видеокарта от 8 ГБ памяти или облачный доступ (даётся на время курса)",
+      "passed": true,
+      "steps": 2,
+      "prompt_tokens": 2576,
+      "completion_tokens": 250,
+      "total_tokens": 2826,
+      "tool_calls": [
+        "search_documents"
+      ],
+      "seconds": 4.605
+    },
+    {
+      "case_id": "rag_03",
+      "run": 3,
+      "question": "Сколько стоит курс LLM-инженерия?",
+      "answer": "Курс **LLM-инженерия** стоит **9900 ₽**.\n\nДополнительно по курсу (из документа `courses.md`, раздел «LLM-инженерия»):\n- Старт: 1 февраля 2027, окончание: 28 марта 2027\n- Нагрузка: 6–8 часов в неделю\n- Преподаватель: Екатерина Лисина\n- Для кого: разработчикам и ML-инженерам\n- Нужно заранее: Python, основы машинного обучения\n- Нужна видеокарта от 8 ГБ памяти или облачный доступ (даётся на время курса)",
+      "passed": true,
+      "steps": 2,
+      "prompt_tokens": 2576,
+      "completion_tokens": 250,
+      "total_tokens": 2826,
+      "tool_calls": [
+        "search_documents"
+      ],
+      "seconds": 4.605
+    },
+    {
+      "case_id": "rag_04",
+      "run": 1,
+      "question": "В какой срок после оформления возврата деньги поступают на карту?",
+      "answer": "Согласно документу **rules.md**, раздел **«Возврат»**: деньги поступают на карту в течение **5–10 рабочих дней** после оформления возврата.",
+      "passed": true,
+      "steps": 2,
+      "prompt_tokens": 2526,
+      "completion_tokens": 187,
+      "total_tokens": 2713,
+      "tool_calls": [
+        "search_documents"
+      ],
+      "seconds": 5.733
+    },
+    {
+      "case_id": "rag_04",
+      "run": 2,
+      "question": "В какой срок после оформления возврата деньги поступают на карту?",
+      "answer": "Согласно документу **rules.md**, раздел **«Возврат»**: деньги поступают на карту в течение **5–10 рабочих дней** после оформления возврата.",
+      "passed": true,
+      "steps": 2,
+      "prompt_tokens": 2526,
+      "completion_tokens": 186,
+      "total_tokens": 2712,
+      "tool_calls": [
+        "search_documents"
+      ],
+      "seconds": 6.529
+    },
+    {
+      "case_id": "rag_04",
+      "run": 3,
+      "question": "В какой срок после оформления возврата деньги поступают на карту?",
+      "answer": "Согласно документу **rules.md**, раздел **«Возврат»**: деньги поступают на карту в течение **5–10 рабочих дней** после оформления возврата.",
+      "passed": true,
+      "steps": 2,
+      "prompt_tokens": 2526,
+      "completion_tokens": 203,
+      "total_tokens": 2729,
+      "tool_calls": [
+        "search_documents"
+      ],
+      "seconds": 6.989
+    }
+  ]
+}
